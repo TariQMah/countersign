@@ -26,6 +26,14 @@ tests and lints the result itself; the seat's own claims are not trusted. Steps
 naming a seat that is not defined are skipped, so adding a seat is a config
 change.
 
+### Claude Code
+
+The `claude` seat runs Claude Code in print mode on the Sonnet model, the balanced default. Effort maps straight onto the CLI: the harness substitutes the escalation step's effort into `--effort {effort}`, and the seat declares `efforts: [low, medium, high]`. The prompt comes from stdin (the trailing `-`), and `--output-format stream-json` gives the harness the `usage` records it reads for token counts. `--permission-mode acceptEdits` lets the seat edit files without a prompt in a non-interactive run.
+
+Tool access comes from `--mcp-config`, which takes a JSON string as well as a file: the seat wires the same `countersign mcp-stdio` server as the codex seat, with `{tool_url}` and `{tool_token}` replaced by the harness. `--strict-mcp-config` keeps the seat on that server only. Without it, a `-p` run also connects the MCP servers in the worktree's `.mcp.json`, even in a folder never trusted.
+
+The CLI is installed at a pinned version in the `Dockerfile` (`ARG CLAUDE_CODE_VERSION`), and the worker signs in with `claude` as usual; the seat uses the subscription login from `~/.claude.json`. `--bare` would also skip project hooks, but it ignores the subscription login and needs `ANTHROPIC_API_KEY` passed through the runner, so it is a follow-up, not part of this seat.
+
 ## Bake-off
 
 Compares coding seats on the Engineer's `pull_request` work by running the same
