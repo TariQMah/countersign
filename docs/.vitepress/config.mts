@@ -69,6 +69,7 @@ export default withMermaid(
         { text: 'Guides', link: '/guides/deploy' },
         { text: 'Reference', link: '/reference/cli' },
         { text: 'vs Paperclip', link: '/comparison' },
+        { text: 'Blog', link: '/blog/why-agents-shouldnt-hold-the-keys' },
         {
           text: 'Changelog',
           link: `${repo}/blob/main/CHANGELOG.md`,
@@ -81,6 +82,15 @@ export default withMermaid(
             { text: 'Getting started', link: '/getting-started' },
             { text: 'Architecture', link: '/architecture' },
             { text: 'Countersign and Paperclip', link: '/comparison' },
+          ],
+        },
+        {
+          text: 'Blog',
+          items: [
+            {
+              text: "Why your agents shouldn't hold the keys",
+              link: '/blog/why-agents-shouldnt-hold-the-keys',
+            },
           ],
         },
         {

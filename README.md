@@ -20,6 +20,14 @@
   <a href="docs/comparison.md">Countersign and Paperclip</a>
 </p>
 
+<p align="center">
+  <img alt="countersign demo: a rejected draft is rewritten, a merge is refused without review records, and a spend ceiling refuses the next call" src="docs/public/demo.gif" width="800">
+</p>
+
+<p align="center">
+  <a href="https://mhashirhassan22.github.io/countersign/blog/why-agents-shouldnt-hold-the-keys">Why your AI agents shouldn't hold the keys</a>
+</p>
+
 ---
 
 AI agents are good enough to open pull requests, draft replies, write emails
