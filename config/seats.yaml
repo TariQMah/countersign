@@ -28,3 +28,37 @@ codex:
     - 'mcp_servers.countersign.command="countersign"'
     - -c
     - 'mcp_servers.countersign.args=["mcp-stdio","--url","{tool_url}","--token","{tool_token}"]'
+
+# Checked against the Claude Code CLI reference for @anthropic-ai/claude-code 2.1.333.
+# `-` reads the prompt from stdin, as with the codex seat. --effort takes the
+# low/medium/high effort straight from the escalation step, and --model pins the
+# seat to Sonnet. --strict-mcp-config keeps the seat on the countersign tool
+# endpoint below: without it a -p run also connects the MCP servers in the
+# worktree's .mcp.json, even in a folder never trusted. --bare would also skip
+# project hooks, but it ignores the subscription login and needs ANTHROPIC_API_KEY
+# passed through the runner, so it is a follow-up, not part of this seat.
+claude:
+  vendor: anthropic
+  command:
+    - claude
+    - -p
+    - --output-format
+    - stream-json
+    - --model
+    - sonnet
+    - --effort
+    - '{effort}'
+    - --permission-mode
+    - acceptEdits
+    - --strict-mcp-config
+    - '-'
+  prompt_via: stdin
+  efforts: [low, medium, high]
+  cap_patterns: ['rate limit', 'usage limit', 'overloaded']
+  timeout_seconds: 3600
+  # the run's tool endpoint as an MCP server ({tool_url} and {tool_token} are replaced).
+  # Claude Code takes the MCP config as a JSON string (--mcp-config accepts files or
+  # strings, v2.1.221+), wired to the same stdio server as the codex seat.
+  mcp_args:
+    - --mcp-config
+    - '{"mcpServers":{"countersign":{"command":"countersign","args":["mcp-stdio","--url","{tool_url}","--token","{tool_token}"]}}}'
