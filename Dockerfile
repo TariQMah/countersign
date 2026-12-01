@@ -1,10 +1,11 @@
 FROM node:22-bookworm-slim
 
 ARG CODEX_VERSION=0.172.0
+ARG CLAUDE_CODE_VERSION=2.1.333
 ARG PNPM_VERSION=9.15.9
 
 # Image tools: git, the PostgreSQL 16 client programs from the PostgreSQL apt
-# repository, and the Codex CLI at a pinned version.
+# repository, and the Codex and Claude Code CLIs at pinned versions.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl gnupg git tar \
  && install -d /usr/share/postgresql-common/pgdg \
@@ -15,7 +16,7 @@ RUN apt-get update \
  && apt-get update \
  && apt-get install -y --no-install-recommends postgresql-client-16 \
  && rm -rf /var/lib/apt/lists/* \
- && npm install -g @openai/codex@${CODEX_VERSION} \
+ && npm install -g @openai/codex@${CODEX_VERSION} && npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
  && corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
 
 WORKDIR /app
