@@ -1,0 +1,16 @@
+# Audit and tuning. Every call here counts toward audit_tuning_monthly_cap_musd.
+auditor: { model: gemini-4-neon, effort: medium }
+sample_runs_per_agent: 10
+replay: { default_n: 100, coding_n: 20, cheaper_share: 0.8, max_pass_drop_points: 1 }
+shadow: null # or { ticket_type, call, challenger: { model, effort }, share_percent: 5 }
+optimizer:
+  {
+    model: gpt-6.1-sol,
+    effort: high,
+    rounds: 5,
+    minibatch: 20,
+    min_tasks: 30,
+    max_length_factor: 1.2,
+  }
+trial: { share_percent: 20, min_candidate_runs: 60, rollback_drop_points: 5 }
+owner_minutes: { approval: 1, draft_decision: 2, objection_reply: 3, escalation: 5, instruction: 1 }

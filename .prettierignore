@@ -1,0 +1,11 @@
+dist
+data
+node_modules
+pnpm-lock.yaml
+docs/node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist
+*.md
+*.jsonl
+config/injection_stoplist.txt
+warehouse/index.json

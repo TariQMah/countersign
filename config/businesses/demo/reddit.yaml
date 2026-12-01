@@ -1,0 +1,11 @@
+source: manual # only `manual` is implemented
+drafts_per_day: 7
+min_fit: 3
+fresh_hours: 48
+pain_categories: [pricing, onboarding, integration, reliability, support, missing_feature, other]
+subreddits:
+  SaaS:
+    allow_links: false
+    allow_product_mention: false
+    banned_phrases: []
+    rules: One or two sentences of this subreddit's posting rules

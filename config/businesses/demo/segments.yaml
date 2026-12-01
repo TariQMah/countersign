@@ -1,0 +1,5 @@
+email_from: 'Demo <hello@example.com>' # a verified sending address (owner input)
+segments:
+  all_optin: {}
+  pricing_25_plus: { pricing_option_in: ['$25', '$50 or more'] }
+  recent_14d: { signed_up_within_days: 14 }

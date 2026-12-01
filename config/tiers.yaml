@@ -1,0 +1,6 @@
+always_owner:
+  [schema_migration, data_delete, recurring_cost, ad_budget_raise, pricing_change, legal_terms]
+tier1_actions: [merge, deploy, ad_campaign_create, post_owned_channel, email_send, refund]
+tier0_max_musd: 20000000
+start_act_then_report: [merge, ad_campaign_pause]
+clean_approvals_to_earn: 30

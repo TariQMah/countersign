@@ -1,0 +1,61 @@
+weekly_plan:
+  kind: workflow
+  visibility: internal
+  action_types: []
+  data_class: none
+  max_steps: 4
+  max_tokens: 400000
+  calls:
+    plan:
+      max_output_tokens: 2000
+      escalation:
+        - { model: gemini-4-neon, effort: high }
+        - { model: gpt-6.1-sol, effort: high }
+
+checkin:
+  kind: workflow
+  visibility: internal
+  action_types: []
+  data_class: none
+  deferrable: true
+  max_steps: 10
+  max_tokens: 200000
+  calls:
+    summarize:
+      max_output_tokens: 400
+      escalation:
+        - { model: deepseek-v4.1-flash, effort: none }
+        - { model: gpt-6-luna, effort: low }
+
+owner_instruction:
+  kind: workflow
+  visibility: internal
+  action_types: []
+  data_class: none
+  max_steps: 8
+  max_tokens: 400000
+  calls:
+    classify:
+      max_output_tokens: 800
+      escalation:
+        - { model: gpt-6-luna, effort: low }
+        - { model: gpt-6.1-terra, effort: low }
+    object:
+      max_output_tokens: 1000
+      escalation:
+        - { model: gemini-4-neon, effort: high }
+        - { model: gpt-6.1-sol, effort: high }
+
+stepin:
+  kind: workflow
+  visibility: internal
+  action_types: []
+  data_class: none
+  max_steps: 4
+  max_tokens: 200000
+  calls:
+    decide:
+      max_output_tokens: 500
+      escalation:
+        - { model: gpt-6.1-terra, effort: medium }
+        - { model: gpt-6.1-sol, effort: medium }

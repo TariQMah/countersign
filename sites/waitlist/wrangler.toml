@@ -1,0 +1,24 @@
+# The waitlist site: one Worker with static assets, deployed per business with
+#   wrangler deploy --env <business>
+# Each business has one [env.<business>] block with its D1 binding DB and PRICING_OPTIONS.
+# UNSUBSCRIBE_HMAC_KEY is set per environment with:
+#   wrangler secret put UNSUBSCRIBE_HMAC_KEY --env <business>
+name = "waitlist"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/u"]
+
+[env.demo]
+name = "waitlist-demo"
+
+[env.demo.vars]
+PRICING_OPTIONS = '["$0", "$10", "$25", "$50 or more"]'
+
+[[env.demo.d1_databases]]
+binding = "DB"
+database_name = "waitlist-demo"
+database_id = "" # from: wrangler d1 create waitlist-demo (also goes into business.yaml as d1_database_id)

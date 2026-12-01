@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/mhashirhassan22/countersign/discussions
+    about: Ask how to do something, or float an idea before writing a feature request.
+  - name: Security vulnerability
+    url: https://github.com/mhashirhassan22/countersign/security/advisories/new
+    about: Report privately. Please do not open a public issue.

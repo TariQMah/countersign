@@ -1,0 +1,4 @@
+ask:
+  model: gpt-6.1-terra
+  effort: low
+  knowledge_globs: ['handbook.md', 'facts.md']

@@ -1,0 +1,9 @@
+node_modules
+dist
+data
+.env
+sites/waitlist/.wrangler
+sites/waitlist/public
+docs/node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist

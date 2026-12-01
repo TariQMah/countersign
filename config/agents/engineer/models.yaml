@@ -1,0 +1,14 @@
+pull_request:
+  kind: seat_loop
+  visibility: internal
+  action_types: [merge]
+  data_class: none
+  max_steps: 20
+  max_tokens: 3000000
+  checks: [tests, lint, protected_paths, secret_scan, pii_scan]
+  escalation:
+    - { seat: coding-plan, effort: low }
+    - { seat: coding-plan, effort: high }
+    - { seat: codex, effort: medium }
+    - { seat: codex, effort: high }
+    - { seat: api-overflow, effort: high }

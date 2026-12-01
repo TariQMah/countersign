@@ -1,0 +1,42 @@
+dispatch_interval_seconds: 60
+max_concurrent_runs: 2
+requeue_delay_minutes: 30
+max_requeues: 6
+recover_stale_minutes: 30
+max_recoveries: 2
+max_revisions: 1
+check_timeout_seconds: 900
+review_max_chars: 60000
+approval_expiry_days: 7
+proposal_expiry_days: 7
+backup_retention_days: 30
+notes_max_lines: 40
+ask_max_per_run: 5
+fanout:
+  pilot_size: 10
+  concurrency: 8
+  sample_size: 60
+  sample_size_sensitive: 150
+  max_reruns: 2
+  max_items: 5000
+  max_failed_share: 0.02
+  default_worker_escalation:
+    - { model: deepseek-v4.1-flash, effort: none }
+    - { model: deepseek-v4.1-flash, effort: low }
+    - { model: gpt-6.1-terra, effort: low }
+warehouse:
+  search_max_results: 7
+  search_min_score: 0.2
+  call_timeout_seconds: 120
+  call_output_max_chars: 4000
+  quarantine_window: 50
+  quarantine_min_calls: 20
+  quarantine_fail_share: 0.2
+  stable_after_ok_calls: 30
+  archive_after_days: 90
+  duplicate_score: 0.8
+  candidate_uses_to_contribute: 3
+email:
+  human_above_7d: 100
+  rate_per_second: 5
+  max_fail_share: 0.05

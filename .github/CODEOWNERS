@@ -1,0 +1,12 @@
+# Protected paths: changes here alter what agents may do or how their work is judged.
+# The locked-paths check also requires the owner-change label on these.
+/config/agents/**/charter.md     @mhashirhassan22
+/config/agents/**/rubrics/       @mhashirhassan22
+/config/**/evals/                @mhashirhassan22
+/config/tiers.yaml               @mhashirhassan22
+/config/models.catalog.yaml      @mhashirhassan22
+/config/prompts/l1_checker.md    @mhashirhassan22
+/config/prompts/l3_review.md     @mhashirhassan22
+/config/prompts/premortem.md     @mhashirhassan22
+/warehouse/allowlist.lock        @mhashirhassan22
+/.github/                        @mhashirhassan22

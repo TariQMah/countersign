@@ -1,0 +1,22 @@
+product:
+  git_url: https://github.com/OWNER/product.git # HTTPS form only. Replace OWNER.
+  default_branch: main
+  install_command: pnpm install
+  test_command: pnpm test
+  lint_command: pnpm lint
+  deploy_command: null # a shell command, or null for no deploy
+  migration_globs: ['db/migrations/**']
+  pii_allow_globs: ['tests/fixtures/**']
+  allowed_paths: null # or a list of globs. When set, a ticket may change only matching paths.
+
+# the platform repository itself, for warehouse contributions only.
+platform:
+  git_url: https://github.com/mhashirhassan22/countersign.git
+  default_branch: main
+  install_command: pnpm install
+  test_command: pnpm test
+  lint_command: pnpm lint
+  deploy_command: null
+  migration_globs: ['db/migrations/**']
+  pii_allow_globs: ['tests/fixtures/**']
+  allowed_paths: ['warehouse/utilities/**', 'tests/warehouse/**', 'warehouse/index.json']

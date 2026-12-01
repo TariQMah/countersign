@@ -1,0 +1,22 @@
+name: csv_dedupe
+version: 1.0.0
+kind: script
+summary: Removes duplicate rows from CSV data, comparing the chosen columns or whole rows
+tags: [csv, dedupe, duplicate, rows, cleanup]
+side_effects: none
+owner_agent: engineer
+team: build
+inputs:
+  type: object
+  properties:
+    rows: { type: array, items: { type: object } }
+    keys: { type: array, items: { type: string } }
+  required: [rows]
+outputs:
+  type: object
+  properties:
+    rows: { type: array }
+    removed: { type: integer }
+example:
+  input: { rows: [{ a: 1 }, { a: 1 }, { a: 2 }] }
+  output: { rows: [{ a: 1 }, { a: 2 }], removed: 1 }

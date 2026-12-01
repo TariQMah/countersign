@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a new capability or a change to an existing one.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How you would like it to work. Include commands or config you imagine.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Review and spend impact
+      description: Does this let agents act on something new (merge, send, publish, spend)? Which review levels and which risk tier should it need?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

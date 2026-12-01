@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dev-dependencies:
+        dependency-type: development
+  - package-ecosystem: npm
+    directory: /docs
+    schedule:
+      interval: monthly
+    ignore:
+      # VitePress 1.x needs Vite 5; move to VitePress 2 deliberately, not by a bot.
+      - dependency-name: vitepress
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # The image follows the Node.js line in package.json engines; change it in a reviewed PR.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']

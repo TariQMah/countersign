@@ -1,0 +1,14 @@
+slug: demo
+name: Demo
+timezone: UTC # an IANA timezone name
+goal: One sentence stating the business goal
+product_one_liner: One sentence describing the product
+digest_time: '09:00' # local time in `timezone`
+landing_url: https://example.com # no trailing slash
+allowed_domains: [example.com] # domains a draft, ad or email may link to
+d1_database_id: '' # the waitlist's Cloudflare D1 database (docs/guides/waitlist.md)
+deposit_url: null # optional payment link shown on the waitlist page
+audit_tuning_monthly_cap_musd: 25000000
+pricing_question:
+  text: What would you pay per month?
+  options: ['$0', '$10', '$25', '$50 or more']

@@ -1,0 +1,30 @@
+# Coding seats. {worktree} and {effort} are replaced by the harness.
+# Checked against `codex exec --help` for @openai/codex 0.172.0. The extra
+# sandbox_workspace_write.network_access=false makes the no-network rule explicit.
+codex:
+  vendor: openai
+  command:
+    - codex
+    - exec
+    - --json
+    - --sandbox
+    - workspace-write
+    - -c
+    - sandbox_workspace_write.network_access=false
+    - -C
+    - '{worktree}'
+    - -c
+    - 'model_reasoning_effort={effort}'
+    - '-'
+  prompt_via: stdin
+  efforts: [low, medium, high]
+  cap_patterns: ['usage limit', 'rate limit']
+  timeout_seconds: 3600
+  # the run's tool endpoint as an MCP server ({tool_url} and {tool_token} are replaced).
+  # Codex reads MCP servers from the mcp_servers.<name> table; -c takes TOML values. Confirmed
+  # with `codex mcp get countersign` on @openai/codex 0.172.0: stdio, command countersign, these args.
+  mcp_args:
+    - -c
+    - 'mcp_servers.countersign.command="countersign"'
+    - -c
+    - 'mcp_servers.countersign.args=["mcp-stdio","--url","{tool_url}","--token","{tool_token}"]'

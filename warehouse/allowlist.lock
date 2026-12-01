@@ -1,0 +1,3 @@
+# Packages a warehouse utility may import (M7-D6). Each line needs a passing
+# platform warehouse lib-check pasted into the pull request, and the owner's label.
+[]

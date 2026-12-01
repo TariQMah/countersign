@@ -1,0 +1,26 @@
+name: countersign-demo
+
+# The two-minute demo: Postgres plus `countersign demo`. No API keys, no .env.
+#   docker compose -f docker-compose.demo.yml run --rm demo
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      # Local-only throwaway database for the demo; no port is published.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 2s
+      retries: 30
+
+  demo:
+    build: .
+    image: countersign:latest
+    command: ['countersign', 'demo']
+    tty: true
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy

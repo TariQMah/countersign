@@ -1,0 +1,127 @@
+name: countersign
+
+# One server, one Compose network. No service port is published outside it.
+# The bundled Postgres is reached through the standard libpq variables. Set DATABASE_URL in
+# .env to use another database instead.
+x-common-env: &common-env
+  DATABASE_URL: ${DATABASE_URL:-}
+  PGHOST: postgres
+  PGUSER: platform
+  PGDATABASE: platform
+  PGPASSWORD: ${POSTGRES_PASSWORD}
+  LLM_PROXY_URL: ${LLM_PROXY_URL:-http://llm-proxy:8080}
+  PUBLISHER_URL: ${PUBLISHER_URL:-http://publisher:8081}
+  CONTROL_PLANE_URL: ${CONTROL_PLANE_URL:-}
+  CONTROL_PLANE_API_KEY: ${CONTROL_PLANE_API_KEY:-}
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: platform
+      POSTGRES_DB: platform
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} # required: set it in .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U platform']
+      interval: 5s
+      retries: 20
+
+  # Applies database migrations once, then exits. Every other service waits for it.
+  migrate:
+    build: .
+    image: countersign:latest
+    command: ['countersign', 'migrate']
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+
+  worker:
+    image: countersign:latest
+    restart: unless-stopped
+    command: ['countersign', 'dispatch']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *common-env
+      GITHUB_TOKEN_WORKER: ${GITHUB_TOKEN_WORKER:-}
+    volumes:
+      - codex_home:/codex
+      - ./data:/app/data
+      - ./config:/app/config:ro
+
+  llm-proxy:
+    image: countersign:latest
+    restart: unless-stopped
+    command: ['node', 'dist/llmproxy/main.js']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *common-env
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    volumes:
+      - ./config:/app/config:ro
+
+  notifier:
+    image: countersign:latest
+    restart: unless-stopped
+    command: ['node', 'dist/notifier/main.js']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *common-env
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      OWNER_TELEGRAM_CHAT_ID: ${OWNER_TELEGRAM_CHAT_ID:-}
+    volumes:
+      - ./config:/app/config:ro
+
+  publisher:
+    image: countersign:latest
+    restart: unless-stopped
+    command: ['node', 'dist/publisher/main.js']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *common-env
+      GITHUB_TOKEN_PUBLISHER: ${GITHUB_TOKEN_PUBLISHER:-}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      UNSUBSCRIBE_HMAC_KEY: ${UNSUBSCRIBE_HMAC_KEY:-}
+      REDDIT_ADS_CLIENT_ID: ${REDDIT_ADS_CLIENT_ID:-}
+      REDDIT_ADS_CLIENT_SECRET: ${REDDIT_ADS_CLIENT_SECRET:-}
+      REDDIT_ADS_REFRESH_TOKEN: ${REDDIT_ADS_REFRESH_TOKEN:-}
+      EMAIL_API_KEY: ${EMAIL_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+
+  scheduler:
+    image: countersign:latest
+    restart: unless-stopped
+    command: ['node', 'dist/scheduler/main.js']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *common-env
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      R2_ENDPOINT: ${R2_ENDPOINT:-}
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+
+volumes:
+  pgdata:
+  codex_home:

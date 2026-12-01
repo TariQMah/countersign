@@ -1,0 +1,88 @@
+# Prices are micro-dollars per million tokens. Each model is pinned to one
+# provider with fallbacks off. Checked against openrouter.ai on 2026-11-29.
+models:
+  gpt-6-luna:
+    vendor: openai
+    openrouter_model: openai/gpt-6-luna
+    provider_pin: openai
+    in: 100000
+    cached: 10000
+    out: 500000
+    trains_on_inputs: false
+    china_hosted: false
+    long_prompt: { threshold_tokens: 272000, in: 200000, cached: 20000, out: 750000 }
+  haiku-5.5:
+    vendor: anthropic
+    openrouter_model: anthropic/claude-haiku-5.5
+    provider_pin: anthropic
+    in: 100000
+    cached: 10000
+    out: 500000
+    trains_on_inputs: false
+    china_hosted: false
+    long_prompt: { threshold_tokens: 100000, in: 500000, cached: 50000, out: 2500000 }
+  deepseek-v4.1-flash:
+    vendor: deepseek
+    openrouter_model: deepseek/deepseek-v4.1-flash-1017
+    provider_pin: deepseek
+    in: 150000
+    cached: 3000
+    out: 600000
+    trains_on_inputs: true
+    china_hosted: true
+    peak: { multiplier: 2, days: [1, 2, 3, 4, 5], windows_utc: ['01:00-04:00', '06:00-10:00'] }
+  gpt-6.1-terra:
+    vendor: openai
+    openrouter_model: openai/gpt-6.1-terra
+    provider_pin: openai
+    in: 1000000
+    cached: 50000
+    out: 5000000
+    trains_on_inputs: false
+    china_hosted: false
+    long_prompt: { threshold_tokens: 272000, in: 2000000, cached: 100000, out: 7500000 }
+  gpt-6.1-sol:
+    vendor: openai
+    openrouter_model: openai/gpt-6.1-sol
+    provider_pin: openai
+    in: 2000000
+    cached: 100000
+    out: 10000000
+    trains_on_inputs: false
+    china_hosted: false
+    long_prompt: { threshold_tokens: 272000, in: 4000000, cached: 200000, out: 15000000 }
+  gemini-4-hydrogen:
+    vendor: google
+    openrouter_model: google/gemini-4-hydrogen
+    provider_pin: google-vertex
+    in: 1500000
+    cached: 75000
+    out: 7500000
+    trains_on_inputs: false
+    china_hosted: false
+  gemini-4-neon:
+    vendor: google
+    openrouter_model: google/gemini-4-neon
+    provider_pin: google-vertex
+    in: 3000000
+    cached: 150000
+    out: 15000000
+    trains_on_inputs: false
+    china_hosted: false
+  kimi-k3.1-pro:
+    vendor: moonshot
+    openrouter_model: moonshotai/kimi-k3.1-pro
+    provider_pin: moonshotai/mxfp4
+    in: 2000000
+    cached: 200000
+    out: 10000000
+    trains_on_inputs: true
+    china_hosted: true
+roles:
+  l1_order: [gpt-6-luna, haiku-5.5, deepseek-v4.1-flash]
+  l1_effort: low
+  l2_model: gpt-6.1-terra
+  l2_effort: low
+  l3_order: [gemini-4-neon, gpt-6.1-sol]
+  l3_effort: high
+  premortem_effort: high

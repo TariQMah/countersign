@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "warehouse/utilities",
+    "outDir": "dist/warehouse/utilities",
+    "noEmit": false
+  },
+  "include": ["warehouse/utilities"]
+}

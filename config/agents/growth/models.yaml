@@ -1,0 +1,69 @@
+reddit_scan:
+  kind: workflow
+  visibility: internal
+  action_types: []
+  data_class: reddit
+  max_steps: 400
+  max_tokens: 2000000
+  calls:
+    score:
+      max_output_tokens: 300
+      escalation:
+        - { model: gpt-6-luna, effort: none }
+        - { model: gpt-6-luna, effort: low }
+        - { model: gpt-6.1-terra, effort: low }
+
+reddit_draft:
+  kind: workflow
+  visibility: public
+  action_types: []
+  human_posts: true
+  data_class: reddit
+  on_fail: cancel
+  max_steps: 12
+  max_tokens: 200000
+  checks: [sub_rules, link_policy, length, banned_claims]
+  check_params: { min_chars: 200, max_chars: 1200, max_links: 1 }
+  calls:
+    draft:
+      max_output_tokens: 800
+      escalation:
+        - { model: haiku-5.5, effort: low }
+        - { model: haiku-5.5, effort: medium }
+        - { model: gpt-6.1-terra, effort: medium }
+
+ad_variants:
+  kind: workflow
+  visibility: public
+  action_types: [ad_campaign_create]
+  data_class: reddit
+  max_steps: 24
+  max_tokens: 400000
+  checks: [banned_claims, pii_scan]
+  calls:
+    write:
+      max_output_tokens: 800
+      escalation:
+        - { model: gpt-6-luna, effort: low }
+        - { model: gpt-6-luna, effort: medium }
+        - { model: gpt-6.1-terra, effort: medium }
+
+bulk_email:
+  kind: workflow
+  visibility: customer
+  action_types: [email_send]
+  data_class: none
+  deferrable: true
+  off_peak_only: true
+  sensitive: true
+  max_steps: 400
+  max_tokens: 2000000
+  checks: [merge_fields, unsubscribe, length, link_policy, banned_claims, pii_scan]
+  check_params: { min_chars: 200, max_chars: 2000, max_links: 3 }
+  calls:
+    worker:
+      max_output_tokens: 1200
+      escalation:
+        - { model: deepseek-v4.1-flash, effort: none }
+        - { model: deepseek-v4.1-flash, effort: low }
+        - { model: gpt-6.1-terra, effort: low }

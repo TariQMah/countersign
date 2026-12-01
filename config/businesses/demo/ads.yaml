@@ -1,0 +1,12 @@
+platform: reddit_ads # the only ad platform
+account_id: '' # the Reddit Ads account ID (owner input)
+max_active_campaigns: 3
+max_campaign_days: 14
+pause_at_budget_share: 0.85
+ctr_min_impressions: 1000
+ctr_cut_below_share_of_best: 0.5
+cps_min_signups: 20
+cps_cut_above_factor_of_best: 1.5
+targeting:
+  subreddits: [SaaS]
+  countries: [US]

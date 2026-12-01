@@ -1,0 +1,10 @@
+ignore
+instruction
+system
+prompt
+assistant
+http
+www
+click
+password
+token
