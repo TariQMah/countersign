@@ -28,11 +28,15 @@ change.
 
 ### Claude Code
 
-The `claude` seat runs Claude Code in print mode on the Sonnet model, the balanced default. Effort maps straight onto the CLI: the harness substitutes the escalation step's effort into `--effort {effort}`, and the seat declares `efforts: [low, medium, high]`. The prompt comes from stdin (the trailing `-`), and `--output-format stream-json` gives the harness the `usage` records it reads for token counts. `--permission-mode acceptEdits` lets the seat edit files without a prompt in a non-interactive run.
+The `claude` seat runs Claude Code in print mode on the Sonnet model, the balanced default. Effort maps straight onto the CLI: the harness substitutes the escalation step's effort into `--effort {effort}`, and the seat declares `efforts: [low, medium, high]`. The prompt is piped to stdin by the runner (print mode reads it, so the command has no trailing `-`: the CLI would treat it as another file for `--mcp-config`), and `--verbose` is required with `-p --output-format stream-json`. `--output-format stream-json` gives the harness the `usage` records it reads for token counts. `--permission-mode acceptEdits` lets the seat edit files without a prompt in a non-interactive run.
 
 Tool access comes from `--mcp-config`, which takes a JSON string as well as a file: the seat wires the same `countersign mcp-stdio` server as the codex seat, with `{tool_url}` and `{tool_token}` replaced by the harness. `--strict-mcp-config` keeps the seat on that server only. Without it, a `-p` run also connects the MCP servers in the worktree's `.mcp.json`, even in a folder never trusted.
 
-The CLI is installed at a pinned version in the `Dockerfile` (`ARG CLAUDE_CODE_VERSION`), and the worker signs in with `claude` as usual; the seat uses the subscription login from `~/.claude.json`. `--bare` would also skip project hooks, but it ignores the subscription login and needs `ANTHROPIC_API_KEY` passed through the runner, so it is a follow-up, not part of this seat.
+The CLI is installed at a pinned version in the `Dockerfile` (`ARG CLAUDE_CODE_VERSION`). `--setting-sources user` loads only the operator's user settings, so project (`.claude/settings.json`) and local (`.claude/settings.local.json`) hooks in the worktree never run; the subscription login is unaffected, because it lives in the config directory, not in a setting source.
+
+Sign-in: the worker's Claude login lives in the worker-only `claude_home` volume, mounted at `/claude` with `CLAUDE_CONFIG_DIR=/claude` set on the worker (see `docker-compose.yml`); the runner passes that variable through to the seat process. Sign in once from the host with `docker compose exec worker claude auth login`, then check it with `docker compose exec worker claude auth status`. The login survives a worker restart: `docker compose restart worker`, then run `claude auth status` again and confirm it still reports the subscription account. A login stored only in the container layer would be lost on recreation; only the volume persists it.
+
+To check that a worktree hook stays inactive, copy `tests/fixtures/seats/worktree` to a scratch directory, run a bake-off against it, and confirm no `.hook-ran` file appears in the worktree while the run still reaches the Countersign MCP server. The fixture's hook would create that file if project settings were loaded.
 
 ## Bake-off
 
