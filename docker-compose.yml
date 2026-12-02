@@ -49,9 +49,11 @@ services:
         condition: service_completed_successfully
     environment:
       <<: *common-env
+      CLAUDE_CONFIG_DIR: /claude
       GITHUB_TOKEN_WORKER: ${GITHUB_TOKEN_WORKER:-}
     volumes:
       - codex_home:/codex
+      - claude_home:/claude
       - ./data:/app/data
       - ./config:/app/config:ro
 
@@ -125,3 +127,4 @@ services:
 volumes:
   pgdata:
   codex_home:
+  claude_home:
