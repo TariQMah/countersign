@@ -30,18 +30,22 @@ codex:
     - 'mcp_servers.countersign.args=["mcp-stdio","--url","{tool_url}","--token","{tool_token}"]'
 
 # Checked against the Claude Code CLI reference for @anthropic-ai/claude-code 2.1.333.
-# `-` reads the prompt from stdin, as with the codex seat. --effort takes the
-# low/medium/high effort straight from the escalation step, and --model pins the
-# seat to Sonnet. --strict-mcp-config keeps the seat on the countersign tool
+# The prompt is piped to stdin by the runner (print mode reads it; a trailing
+# '-' would be treated as another file for --mcp-config). --verbose is required
+# with -p --output-format stream-json. --effort takes the low/medium/high
+# effort straight from the escalation step, and --model pins the seat to Sonnet.
+# --strict-mcp-config keeps the seat on the countersign tool
 # endpoint below: without it a -p run also connects the MCP servers in the
-# worktree's .mcp.json, even in a folder never trusted. --bare would also skip
-# project hooks, but it ignores the subscription login and needs ANTHROPIC_API_KEY
-# passed through the runner, so it is a follow-up, not part of this seat.
+# worktree's .mcp.json, even in a folder never trusted. --setting-sources user
+# loads only the operator's user settings, so project and local hooks in the
+# worktree never run; the subscription login is unaffected (it lives in the
+# config directory, not in a setting source).
 claude:
   vendor: anthropic
   command:
     - claude
     - -p
+    - --verbose
     - --output-format
     - stream-json
     - --model
@@ -51,7 +55,8 @@ claude:
     - --permission-mode
     - acceptEdits
     - --strict-mcp-config
-    - '-'
+    - --setting-sources
+    - user
   prompt_via: stdin
   efforts: [low, medium, high]
   cap_patterns: ['rate limit', 'usage limit', 'overloaded']
