@@ -65,7 +65,10 @@ export async function runSeat(
     if (dash >= 0) args.splice(dash, 0, ...extra);
     else args.push(...extra);
   }
-  const env = restrictedEnv({ CODEX_HOME: process.env.CODEX_HOME ?? '' });
+  const env = restrictedEnv({
+    CODEX_HOME: process.env.CODEX_HOME ?? '',
+    CLAUDE_CONFIG_DIR: process.env.CLAUDE_CONFIG_DIR ?? '',
+  });
   const r = await runProc(cmd, args, {
     cwd: input.worktree,
     env,
