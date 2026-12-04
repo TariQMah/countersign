@@ -67,3 +67,5 @@ claude:
   mcp_args:
     - --mcp-config
     - '{"mcpServers":{"countersign":{"command":"countersign","args":["mcp-stdio","--url","{tool_url}","--token","{tool_token}"]}}}'
+    - --allowedTools
+    - mcp__countersign__find_utility,mcp__countersign__call_utility,mcp__countersign__note_candidate,mcp__countersign__ask,mcp__countersign__propose,mcp__countersign__spawn_batch,mcp__countersign__spawn_status
