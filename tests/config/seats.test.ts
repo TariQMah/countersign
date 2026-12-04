@@ -117,7 +117,33 @@ describe('runSeat claude argv', () => {
     expect(opts?.env?.CLAUDE_CONFIG_DIR).toBe('/claude');
   });
 
-  it('keeps the fixture worktree hook out of the run', async () => {
+  it('does not pass CLAUDE_CONFIG_DIR to the codex seat', async () => {
+    const codex = new Config().seats().codex;
+    expect(codex).toBeDefined();
+    if (!codex) return;
+    const previousConfigDir = process.env.CLAUDE_CONFIG_DIR;
+    const previousCodexHome = process.env.CODEX_HOME;
+    process.env.CLAUDE_CONFIG_DIR = '/claude';
+    process.env.CODEX_HOME = '/codex';
+    try {
+      await runSeat(codex, {
+        worktree: fixtureWorktree,
+        effort: 'medium',
+        prompt: 'Do the thing.',
+        vars: { tool_url: 'http://localhost:1', tool_token: 'test-token' },
+      });
+    } finally {
+      if (previousConfigDir === undefined) delete process.env.CLAUDE_CONFIG_DIR;
+      else process.env.CLAUDE_CONFIG_DIR = previousConfigDir;
+      if (previousCodexHome === undefined) delete process.env.CODEX_HOME;
+      else process.env.CODEX_HOME = previousCodexHome;
+    }
+    expect(mockedRunProc).toHaveBeenCalledTimes(1);
+    const [, , opts] = mockedRunProc.mock.calls[0] ?? [];
+    expect(opts?.env?.CODEX_HOME).toBe('/codex');
+    expect(opts?.env).not.toHaveProperty('CLAUDE_CONFIG_DIR');
+  });    
+    it('keeps the fixture worktree hook out of the run', async () => {
     // The fixture hook would create .hook-ran if project settings were
     // loaded. The argv above is the check that they are not: with
     // --setting-sources user the CLI never reads this file, so the hook
