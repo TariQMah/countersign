@@ -52,6 +52,8 @@ describe('config/seats.yaml', () => {
     expect(claude?.command).toContain('--setting-sources');
     expect(claude?.mcp_args?.join(' ')).toContain('countersign');
     expect(claude?.mcp_args?.join(' ')).toContain('{tool_url}');
+    expect(claude?.mcp_args).toContain('--allowedTools');
+    expect(claude?.mcp_args?.join(' ')).toContain('mcp__countersign__find_utility');
   });
 });
 
@@ -89,7 +91,7 @@ describe('runSeat claude argv', () => {
     expect(cmd).toBe('claude');
     // Exact order: --verbose is required with -p --output-format stream-json,
     // --setting-sources user keeps project and local hooks out, and the
-    // --mcp-config JSON goes last (there is no trailing '-' to insert before).
+      // --allowedTools follows the --mcp-config JSON (there is no trailing '-' to insert before).
     expect(args).toEqual([
       '-p',
       '--verbose',
@@ -106,6 +108,8 @@ describe('runSeat claude argv', () => {
       'user',
       '--mcp-config',
       '{"mcpServers":{"countersign":{"command":"countersign","args":["mcp-stdio","--url","http://localhost:1","--token","test-token"]}}}',
+      '--allowedTools',
+      'mcp__countersign__find_utility,mcp__countersign__call_utility,mcp__countersign__note_candidate,mcp__countersign__ask,mcp__countersign__propose,mcp__countersign__spawn_batch,mcp__countersign__spawn_status',
     ]);
     expect(args).not.toContain('-');
     expect(opts?.cwd).toBe(fixtureWorktree);
